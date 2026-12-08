@@ -3,7 +3,7 @@
 <body><main><h1>Примерочная зеркал</h1><form><label for="pass">Пароль для входа</label><input id="pass" type="password" inputmode="numeric" autocomplete="current-password" required><button>Открыть комнату</button></form><p role="status"></p></main><script>
 const form=document.querySelector('form'),pass=document.querySelector('input'),statusText=document.querySelector('[role=status]'),button=document.querySelector('button');let payload;
 form.onsubmit=async e=>{e.preventDefault();if(button.disabled)return;button.disabled=true;statusText.textContent='Открываем комнату…';
-try{if(!payload){const response=await fetch('./room.bin?v=shapes8');if(!response.ok)throw Error();payload=new Uint8Array(await response.arrayBuffer());}
+try{if(!payload){const response=await fetch('./room.bin?v=frames9');if(!response.ok)throw Error();payload=new Uint8Array(await response.arrayBuffer());}
 const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass.value),'PBKDF2',false,['deriveKey']);
 const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:payload.slice(0,16),iterations:600000},material,{name:'AES-GCM',length:256},false,['decrypt']);
 const html=await crypto.subtle.decrypt({name:'AES-GCM',iv:payload.slice(16,28)},key,payload.slice(28));
